@@ -1,0 +1,21 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sporcu&#x27;da aç · Sporcu</title><link rel="stylesheet" href="/sporcu-site/style.css"></head><body>
+<header><a href="/sporcu-site/">Sporcu</a></header><main><h1>Sporcu'da aç</h1><p id="what">Bu bağlantı Sporcu uygulamasında açılır.</p>
+<div class="card"><a id="open" class="btn" href="#">Uygulamada aç</a><p class="muted">Uygulama yüklü değilse önce yükle, sonra bu bağlantıya tekrar dokun.</p>
+<a class="btn off">Google Play — yakında</a><a class="btn off">App Store — yakında</a></div>
+<script>
+(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  if(parts[0]==='sporcu-site') parts.shift();
+  var known=['post','articles','profile','r','invite','events','listings','clubs'];
+  var a=document.getElementById('open');
+  if(parts.length && known.indexOf(parts[0])>-1){
+    a.href='sporcu://'+parts.join('/')+location.search;
+  } else {
+    document.querySelector('h1').textContent='Sayfa bulunamadı';
+    document.getElementById('what').textContent='Aradığın sayfa yok. Ana sayfaya dönebilirsin.';
+    a.textContent='Ana sayfa'; a.href='/sporcu-site/';
+  }
+})();
+</script></main>
+<footer><a href="/sporcu-site/privacy.html">Gizlilik</a><a href="/sporcu-site/terms.html">Kullanım Şartları</a><a href="/sporcu-site/kvkk.html">KVKK</a><a href="/sporcu-site/delete-account.html">Hesap Silme</a><br><br>© Sporcu · destek@sporcu.app</footer></body></html>
